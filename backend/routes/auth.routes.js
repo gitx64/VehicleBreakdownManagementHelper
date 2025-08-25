@@ -5,7 +5,7 @@ const router = express.Router();
 
 // POST /api/auth/register - Mechanic Registration
 router.post('/register', async (req, res) => {
-  const { name, phone, experience, email, password, location } = req.body
+  const { name, phone, experience, email, password, location } = req.body;
 
   try {
     const existing = await Mechanic.findOne({ email });
