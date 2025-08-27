@@ -8,6 +8,7 @@ import UserLogin from "../pages/UserLogin.jsx";
 import FindMechanics from "../pages/FindMechanics.jsx";
 import UserDashboard from "../pages/UserDashboard.jsx";
 import Navbar from "../components/Navbar.jsx";
+import Contact from "../pages/Contact.jsx";
 
 function App() {
   // const user = JSON.parse(localStorage.getItem("user"));
@@ -31,6 +32,7 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<MechanicDashboard />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
     </BrowserRouter>
   );
