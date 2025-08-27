@@ -63,5 +63,50 @@ router.put('/confirm/:id', async (req, res) => {
   res.json(updated);
 });
 
+// DELETE /api/booking/user/cancel/:id for user
+router.post('/user/cancel/:id', async (req, res) => {
+  try{
+    const bookingId = req.params.id;
+    const { userId } = req.body;
+    
+    const booking = await Booking.findById(bookingId);
+    
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
+    
+    if (booking.userId.toString() !== userId) return res.status(403).json({ message: 'Unauthorized' });
+    
+    if(booking.status === 'confirmed')
+      return res.status(400).json({ message: 'Cannot delete confirmed booking. Please contact support.' });
+    await booking.deleteOne();
+    res.json({ message: 'Booking cancelled' });
+  }
+  catch(err){
+    res.status(500).json({ message: 'Failed to cancel booking. Try again in a few minutes' });
+  }
+});
+
+// DELETE /api/booking/cancel/:id for mechanic
+router.post('/cancel/:id', async (req, res) => {
+  try{
+    const bookingId = req.params.id;
+    const { mechanicId } = req.body;
+    console.log("Mechanic ID:", mechanicId);
+    
+    const booking = await Booking.findById(bookingId);
+    
+    if (!booking) return res.status(404).json({ message: 'Booking not found' });
+    
+    if (booking.mechanicId.toString() !== mechanicId) return res.status(403).json({ message: 'Unauthorized' });
+    
+    if(booking.status === 'confirmed')
+      return res.status(400).json({ message: 'Cannot delete confirmed booking. Please contact support.' });
+    await booking.deleteOne();
+    res.json({ message: 'Booking cancelled' });
+  }
+  catch(err){
+    res.status(500).json({ message: 'Failed to cancel booking. Try again in a few minutes' });
+  }
+});
+
 
 module.exports = router;

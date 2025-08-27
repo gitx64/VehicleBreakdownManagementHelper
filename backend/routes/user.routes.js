@@ -1,12 +1,12 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const User = require('../models/user.models.js');
+const User = require('../models/user.model.js');
 const router = express.Router();
 
 // Register
 router.post('/register', async (req, res) => {
-  console.log("REQ_BODY: ",req.body);
+  // console.log("REQ_BODY: ",req.body);
   const { name, email, phone, password } = req.body;
   const existingUser = await User.findOne({ email })
   if (existingUser) {
@@ -27,7 +27,7 @@ router.post('/login', async (req, res) => {
     return res.status(400).json({ message: 'Invalid email or password' });
   }
 
-  const isMatch = await bcrypt.compare(password, user.password);
+  const isMatch = bcrypt.compare(password, user.password);
   if (!isMatch)
     return res.status(400).json({ message: 'Invalid email or password' });
 

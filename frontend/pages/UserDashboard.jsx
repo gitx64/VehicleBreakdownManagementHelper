@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 function UserDashboard() {
   const [bookings, setBookings] = useState([]);
   const user = JSON.parse(localStorage.getItem("user"));
-  const userId = user?._id;
+  const userId = user?._id; 
   let navigateTo = useNavigate();
 
   useEffect(() => {
@@ -24,6 +24,21 @@ function UserDashboard() {
       }
     })();
   }, [userId]);
+  
+  const handleCancelBooking = async (bookingId) => {
+    const confirmDeletion = window.confirm("Are you sure you want to cancel this booking?");
+    
+    if (!confirmDeletion) return;
+
+    try{
+      await API.post(`/booking/user/cancel/${bookingId}`, { userId });
+      setBookings(bookings.filter((booking) => booking._id !== bookingId));
+      
+    } catch (error) {
+      console.error("Failed to cancel booking", error);
+      alert(error.message);
+    }
+  }
 
   return (
     <>
@@ -107,6 +122,11 @@ function UserDashboard() {
                                 Pending
                               </span>
                             )}
+                            {b.status === "pending" && (
+                              <button className="btn btn-outline-danger btn-sm" onClick={() => handleCancelBooking(b._id)}>
+                                <i className="fas fa-trash me-1"></i>Cancel
+                              </button>
+                            )}
                             {b.status === "confirmed" && (
                               <span className="badge bg-success mb-2">
                                 Confirmed
@@ -127,6 +147,7 @@ function UserDashboard() {
                                   <i className="fas fa-phone me-1"></i>Call
                                 </button>
                               )}
+                              
                             </div>
                           </div>
                         </div>
@@ -141,6 +162,14 @@ function UserDashboard() {
                       </div>
                     </div>
                   ))}
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => {
+                      navigateTo("/findMechanics");
+                    }}
+                  >
+                    <i className="fas fa-plus me-2"></i>Book another Service
+                  </button>
                 </div>
               )}
             </div>

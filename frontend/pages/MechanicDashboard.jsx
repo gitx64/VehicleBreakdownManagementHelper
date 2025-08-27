@@ -79,9 +79,10 @@ const MechanicDashboard = () => {
   const [mechanicId, setMechanicId] = useState(null);
 
   useEffect(() => {
-    const id = JSON.parse(localStorage.getItem('mechanic'))._id;
+    const id = JSON.parse(localStorage.getItem('mechanic'))?._id;
     if (id) {
       setMechanicId(id);
+      console.log("Mechanic ID:", id);
     } else {
       alert("Mechanic ID not found in localStorage. Please login again.");
     }
@@ -123,6 +124,23 @@ const MechanicDashboard = () => {
       console.error("Error confirming booking:", error);
     }
   };
+  
+  const handleCancelBooking = async (bookingId) => {
+    const confirmDeletion = window.confirm("Are you sure you want to cancel this booking?");
+    
+    if (!confirmDeletion) return;
+
+    try{
+      const res1 = await API.post(`/booking/cancel/${bookingId}`, { mechanicId });
+      console.log(res1.data);
+      const res = await API.get(`/booking/mechanic/${mechanicId}`);
+      setBookings(res.data);
+      
+    } catch (error) {
+      console.error("Failed to cancel booking", error);
+      alert(error.message);
+    }
+  }
 
   return (
     <div className="container-fluid bg-light min-vh-100 py-4">
@@ -203,6 +221,11 @@ const MechanicDashboard = () => {
                                         <i className="fas fa-hourglass-half me-1"></i>
                                         Pending
                                       </span>
+                                    )}
+                                    {b.status === "pending" && (
+                                      <button className="btn btn-outline-danger btn-sm" onClick={() => handleCancelBooking(b._id)}>
+                                        <i className="fas fa-trash me-1"></i>Cancel
+                                      </button>
                                     )}
                                     {b.status === 'confirmed' && (
                                       <span className="badge bg-success px-3 py-2 fs-6">

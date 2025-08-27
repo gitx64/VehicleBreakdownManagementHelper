@@ -1,6 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const Mechanic = require('../models/mechanic.models.js');
+const Mechanic = require('../models/mechanic.model.js');
 const router = express.Router();
 
 // POST /api/auth/register - Mechanic Registration

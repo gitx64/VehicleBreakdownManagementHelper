@@ -1,5 +1,5 @@
 const express = require('express');
-const Mechanic = require('../models/mechanic.models.js');
+const Mechanic = require('../models/mechanic.model.js');
 const Booking = require('../models/booking.model.js');
 const router = express.Router();
 
@@ -29,7 +29,7 @@ router.get('/:email', async (req,res) => {
 // GET /api/mechanic/bookings/:id - Get bookings for a mechanic
 router.get('/bookings/:id', async (req, res) => {
   try {
-    const bookings = await Booking.find({ mechanicId: req.params.id });
+    const bookings = await Booking.findById({ mechanicId: req.params.id });
     res.json(bookings);
   } catch (err) {
     res.status(500).json({ message: 'Failed to fetch bookings' });
