@@ -142,6 +142,17 @@ const MechanicDashboard = () => {
     }
   }
 
+  const handleComplete = async (bookingId) => {
+    try {
+      const res = await API.post(`/booking/complete/${bookingId}`, {mechanicId});
+      const get = await API.get(`/booking/mechanic/${mechanicId}`);
+      setBookings(get.data);
+
+    } catch (error) {
+      console.error("Error making the completion", error)
+    }
+  }
+
   return (
     <div className="container-fluid bg-light min-vh-100 py-4">
       <div className="container">
@@ -228,9 +239,15 @@ const MechanicDashboard = () => {
                                       </button>
                                     )}
                                     {b.status === 'confirmed' && (
-                                      <span className="badge bg-success px-3 py-2 fs-6">
+                                      <span className="badge bg-warning px-3 py-2 fs-6">
                                         <i className="fas fa-check-circle me-1"></i>
                                         Confirmed
+                                      </span>
+                                    )}
+                                    {b.status === 'completed' && (
+                                      <span className="badge bg-success px-3 py-2 fs-6">
+                                        <i className="fas fa-check-circle me-1"></i>
+                                        Completed
                                       </span>
                                     )}
                                   </div>
@@ -241,6 +258,15 @@ const MechanicDashboard = () => {
                                     >
                                       <i className="fas fa-check me-2"></i>
                                       Confirm Booking
+                                    </button>
+                                  )}
+                                  {b.status === 'confirmed' && (
+                                    <button 
+                                      className="btn btn-primary px-4 py-2 fw-semibold"
+                                      onClick={() => handleComplete(b._id)}
+                                    >
+                                      <i className="fas fa-check me-2"></i>
+                                      Completed task
                                     </button>
                                   )}
                                 </div>

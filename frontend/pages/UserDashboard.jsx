@@ -141,12 +141,12 @@ function UserDashboard() {
                               <button className="btn btn-outline-primary btn-sm me-2">
                                 <i className="fas fa-eye me-1"></i>Details
                               </button>
-                              {(b.status === "confirmed" ||
-                                b.status === "completed") && (
+                              {(b.status === "confirmed" ) && (
                                 <button className="btn btn-outline-success btn-sm">
                                   <i className="fas fa-phone me-1"></i>Call
                                 </button>
                               )}
+                              
                               
                             </div>
                           </div>

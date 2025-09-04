@@ -63,6 +63,16 @@ router.put('/confirm/:id', async (req, res) => {
   res.json(updated);
 });
 
+// POST /api/booking/complete/:id
+
+router.post('/complete/:id', async (req,res) => {
+  const {mechanicId} = req.body;
+  const bookingId = req.params.id;
+  const completed = await Booking.findByIdAndUpdate(bookingId, {status: 'completed', bookingId}, {new: true});
+
+  res.json(completed)
+})
+
 // DELETE /api/booking/user/cancel/:id for user
 router.post('/user/cancel/:id', async (req, res) => {
   try{
